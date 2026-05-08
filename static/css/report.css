@@ -1,0 +1,407 @@
+/* ================================================
+   Accident Report Form Styles
+   ================================================ */
+
+.report-section {
+    background-color: var(--light-bg);
+}
+
+body.dark-mode .report-section {
+    background-color: var(--dark-bg);
+}
+
+/* Header */
+.report-section .text-center h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.report-section .text-center p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Form Container */
+.glass-card.p-4 {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    animation: fadeInUp 0.5s ease;
+}
+
+body.dark-mode .glass-card.p-4 {
+    background: rgba(45, 55, 72, 0.6);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Form Sections */
+.glass-card.p-4 h5 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+    animation: slideInLeft 0.5s ease;
+}
+
+.glass-card.p-4 hr {
+    margin: 2rem 0;
+    opacity: 0.3;
+}
+
+/* Form Labels */
+.form-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+body.dark-mode .form-label {
+    color: var(--text-light);
+}
+
+/* Form Controls */
+.form-control.glass-input,
+.form-select.glass-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.form-control.glass-input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+.form-control.glass-input:focus,
+.form-select.glass-input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(255, 23, 68, 0.2);
+}
+
+body.dark-mode .form-control.glass-input,
+body.dark-mode .form-select.glass-input {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-light);
+}
+
+body.dark-mode .form-control.glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+body.dark-mode .form-control.glass-input:focus,
+body.dark-mode .form-select.glass-input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary-color);
+}
+
+/* Text Area */
+textarea.glass-input {
+    resize: vertical;
+    font-family: 'Poppins', sans-serif;
+    min-height: 120px;
+}
+
+/* Form Text */
+.form-text {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 0.25rem;
+}
+
+/* Row with Columns */
+.row.mb-3 {
+    display: flex;
+    gap: 1rem;
+}
+
+.row.mb-3 > div {
+    flex: 1;
+}
+
+/* Form Checkboxes */
+.form-check {
+    margin-bottom: 1rem;
+    padding-left: 1.75rem;
+}
+
+.form-check-input {
+    width: 1.25em;
+    height: 1.25em;
+    margin-top: 0.3em;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 10px rgba(255, 23, 68, 0.3);
+}
+
+.form-check-label {
+    cursor: pointer;
+    user-select: none;
+}
+
+body.dark-mode .form-check-input {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.dark-mode .form-check-input:checked {
+    background-color: var(--primary-color);
+}
+
+/* Submit Button */
+.d-grid.gap-2 {
+    display: grid !important;
+    gap: 0.75rem !important;
+}
+
+.d-grid .btn {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.d-grid .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 23, 68, 0.3);
+}
+
+.d-grid .btn-danger {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #FF5252 100%);
+    color: white;
+}
+
+.d-grid .btn-outline-secondary {
+    border: 2px solid var(--border-color);
+    color: var(--text-dark);
+}
+
+.d-grid .btn-outline-secondary:hover {
+    background-color: var(--border-color);
+    color: var(--text-dark);
+}
+
+body.dark-mode .d-grid .btn-outline-secondary {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-light);
+}
+
+body.dark-mode .d-grid .btn-outline-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Information Cards */
+.info-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(255, 23, 68, 0.1);
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.info-card h6 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.info-card p {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+body.dark-mode .info-card {
+    background: rgba(45, 55, 72, 0.5);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .info-card:hover {
+    background: rgba(45, 55, 72, 0.7);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Success Modal */
+.modal-content.glass-card {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+}
+
+body.dark-mode .modal-content.glass-card {
+    background: rgba(45, 55, 72, 0.95) !important;
+}
+
+.modal-header.bg-success {
+    background: linear-gradient(135deg, var(--success-color) 0%, #66BB6A 100%) !important;
+}
+
+.modal-header {
+    border-bottom: none;
+}
+
+.modal-body {
+    text-align: center;
+    padding: 2rem 1.5rem;
+}
+
+.modal-body i {
+    margin-bottom: 1rem;
+}
+
+.modal-body h6 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.modal-body p {
+    margin-bottom: 0.25rem;
+}
+
+.alert.alert-info {
+    background: rgba(66, 133, 244, 0.1);
+    border: 1px solid rgba(66, 133, 244, 0.3);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.font-monospace {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    word-break: break-all;
+}
+
+/* Error Modal */
+.modal-header.bg-danger {
+    background: linear-gradient(135deg, var(--danger-color) 0%, #FF5252 100%) !important;
+}
+
+/* Alert Styles */
+.alert.glass-card {
+    background: rgba(251, 188, 4, 0.1);
+    border: 1px solid rgba(251, 188, 4, 0.3);
+    border-radius: 15px;
+    padding: 1rem 1.5rem;
+}
+
+body.dark-mode .alert.glass-card {
+    background: rgba(251, 188, 4, 0.15);
+    border-color: rgba(251, 188, 4, 0.4);
+}
+
+/* ================================================
+   Animations
+   ================================================ */
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ================================================
+   Responsive Design
+   ================================================ */
+
+@media (max-width: 768px) {
+    .row.mb-3 {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .row.mb-3 > div {
+        margin-bottom: 1rem;
+    }
+
+    .glass-card.p-4 {
+        padding: 1rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .report-section .text-center h2 {
+        font-size: 1.75rem;
+    }
+
+    .glass-card.p-4 h5 {
+        font-size: 1rem;
+    }
+
+    .form-label {
+        font-size: 0.9rem;
+    }
+
+    .form-control.glass-input,
+    .form-select.glass-input {
+        padding: 0.6rem 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    textarea.glass-input {
+        min-height: 100px;
+    }
+
+    .d-grid .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.95rem;
+    }
+
+    .info-card {
+        padding: 1rem;
+    }
+
+    .info-icon {
+        font-size: 2rem;
+    }
+
+    .info-card h6 {
+        font-size: 0.95rem;
+    }
+
+    .info-card p {
+        font-size: 0.85rem;
+    }
+
+    .modal-body {
+        padding: 1.5rem 1rem;
+    }
+
+    .alert.glass-card {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+}

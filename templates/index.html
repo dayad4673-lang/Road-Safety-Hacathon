@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}RoadSoS AI - Smart Emergency Road Assistance{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="stars"></div>
+    <div class="container h-100 d-flex align-items-center justify-content-center position-relative z-1">
+        <div class="text-center text-white">
+            <div class="hero-badge mb-3">
+                <span class="badge bg-danger">🚨 Emergency Response System</span>
+            </div>
+            <h1 class="display-3 fw-bold mb-3 animate-title">
+                RoadSoS AI
+            </h1>
+            <p class="lead mb-4 animate-subtitle">
+                Smart Emergency Road Assistance System for Safer Journeys
+            </p>
+            <p class="text-white-50 mb-4 max-w-600">
+                Real-time emergency response, AI-powered safety assistance, and instant access to emergency services near you.
+            </p>
+            <div class="hero-buttons">
+                <a href="/dashboard" class="btn btn-danger btn-lg me-3 animate-button">
+                    <i class="fas fa-fire me-2"></i>Emergency Dashboard
+                </a>
+                <a href="/assistant" class="btn btn-outline-light btn-lg animate-button">
+                    <i class="fas fa-robot me-2"></i>Safety Assistant
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feature Cards Section -->
+<section class="py-5 features-section">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">
+            <i class="fas fa-shield-alt text-danger me-2"></i>Our Features
+        </h2>
+        <div class="row g-4">
+            <!-- Feature 1: SOS Button -->
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon danger">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Instant SOS</h5>
+                    <p>One-tap emergency button to alert nearby services instantly with your real GPS location.</p>
+                </div>
+            </div>
+
+            <!-- Feature 2: AI Assistant -->
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon primary">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">AI Safety Assistant</h5>
+                    <p>Get real-time safety tips, road advice, and emergency procedures from our intelligent chatbot.</p>
+                </div>
+            </div>
+
+            <!-- Feature 3: Emergency Contacts -->
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon success">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Nearby Services</h5>
+                    <p>Find nearest hospitals, ambulances, and police stations with instant contact information.</p>
+                </div>
+            </div>
+
+            <!-- Feature 4: Accident Reporting -->
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon warning">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Accident Reporting</h5>
+                    <p>Quickly report accidents with detailed information, photos, and automatic location tagging.</p>
+                </div>
+            </div>
+
+            <!-- Feature 5: Dark Mode -->
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon info">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Smart Themes</h5>
+                    <p>Comfortable dark and light modes with smooth transitions for all-day usage.</p>
+                </div>
+            </div>
+
+            <!-- Feature 6: Live Statistics -->
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon secondary">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Live Statistics</h5>
+                    <p>Track real-time accident data, emergency response metrics, and safety awareness trends.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-5 stats-section gradient-bg">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold text-white">
+            <i class="fas fa-chart-bar me-2"></i>Our Impact in Numbers
+        </h2>
+        <div class="row g-4 text-center text-white">
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card glass-card">
+                    <h3 class="stat-number" data-target="2847">0</h3>
+                    <p class="stat-label">Accidents Reported</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card glass-card">
+                    <h3 class="stat-number" data-target="156">0</h3>
+                    <p class="stat-label">Lives Protected</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card glass-card">
+                    <h3 class="stat-number" data-target="5432">0</h3>
+                    <p class="stat-label">Active Users</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card glass-card">
+                    <h3 class="stat-number" data-target="7.5">0</h3>
+                    <p class="stat-label">Avg Response (min)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Safety Tips Section -->
+<section class="py-5 safety-section">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">
+            <i class="fas fa-lightbulb text-warning me-2"></i>Road Safety Tips
+        </h2>
+        <div class="row g-4">
+            <!-- Tip 1: Helmets -->
+            <div class="col-md-6 col-lg-3">
+                <div class="safety-tip glass-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-helmet-safety"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Always Wear Helmet</h5>
+                    <p class="small">Helmets reduce head injury risk by 70%. Never ride without proper headgear.</p>
+                </div>
+            </div>
+
+            <!-- Tip 2: No Phone -->
+            <div class="col-md-6 col-lg-3">
+                <div class="safety-tip glass-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-mobile"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Don't Use Phone</h5>
+                    <p class="small">Using phone while driving increases accident risk by 400%. Focus on the road.</p>
+                </div>
+            </div>
+
+            <!-- Tip 3: Speed Limits -->
+            <div class="col-md-6 col-lg-3">
+                <div class="safety-tip glass-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Follow Speed Limits</h5>
+                    <p class="small">Speed is a major cause of accidents. Adhere to posted limits and adjust for conditions.</p>
+                </div>
+            </div>
+
+            <!-- Tip 4: Alert Driving -->
+            <div class="col-md-6 col-lg-3">
+                <div class="safety-tip glass-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Stay Alert</h5>
+                    <p class="small">Fatigue impairs driving. Take breaks every 2 hours and get adequate rest before long drives.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5 how-it-works gradient-bg">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold text-white">
+            <i class="fas fa-cogs me-2"></i>How RoadSoS AI Works
+        </h2>
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <div class="step-guide">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h5>Emergency Occurs</h5>
+                            <p>You experience an accident or emergency situation on the road.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h5>Tap SOS Button</h5>
+                            <p>Press the SOS button on the dashboard to instantly alert nearby services.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h5>Automatic Location</h5>
+                            <p>Your GPS location is automatically sent to emergency responders.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h5>Fast Response</h5>
+                            <p>Ambulances and police reach you within minutes with accurate information.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 text-center">
+                <div class="illustration">
+                    <i class="fas fa-mobile-alt fa-10x text-danger opacity-25"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 cta-section text-center">
+    <div class="container">
+        <h2 class="fw-bold mb-3">Ready to Stay Safe?</h2>
+        <p class="lead mb-4">Join thousands of users who trust RoadSoS AI for their road safety.</p>
+        <div class="cta-buttons">
+            <a href="/dashboard" class="btn btn-danger btn-lg me-3">
+                <i class="fas fa-fire me-2"></i>Go to Dashboard
+            </a>
+            <a href="/assistant" class="btn btn-outline-danger btn-lg">
+                <i class="fas fa-robot me-2"></i>Chat with AI
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Loading Animation -->
+<div id="loadingAnimation" class="loading-animation">
+    <div class="spinner"></div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+{% endblock %}

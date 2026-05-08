@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block title %}Emergency Dashboard - RoadSoS AI{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Emergency Status Bar -->
+<div class="emergency-status-bar">
+    <div class="container-fluid">
+        <div class="alert alert-danger mb-0 d-flex align-items-center justify-content-between">
+            <div>
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>Emergency Response System Active</strong> - Your location will be shared with emergency services
+            </div>
+            <div id="currentLocation" class="location-display">
+                <i class="fas fa-spinner fa-spin"></i> Getting location...
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="dashboard-section py-5">
+    <div class="container">
+        
+        <!-- Main Emergency Button -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <div class="emergency-button-wrapper">
+                    <button id="sosButton" class="sos-button" onclick="triggerSOS()">
+                        <div class="sos-ripple"></div>
+                        <i class="fas fa-exclamation"></i>
+                        <span>SOS</span>
+                    </button>
+                    <p class="mt-3 text-muted">Press and hold for 3 seconds or click rapidly</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Status Cards -->
+        <div class="row mb-4 g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="status-card glass-card text-center">
+                    <div class="status-icon emergency">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h6 class="fw-bold mt-3">Emergency Service</h6>
+                    <p class="mb-2"><strong>100</strong></p>
+                    <button class="btn btn-sm btn-danger" onclick="callService('100')">
+                        <i class="fas fa-phone-alt me-1"></i>Call
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="status-card glass-card text-center">
+                    <div class="status-icon ambulance">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <h6 class="fw-bold mt-3">Ambulance Service</h6>
+                    <p class="mb-2"><strong>102</strong></p>
+                    <button class="btn btn-sm btn-warning" onclick="callService('102')">
+                        <i class="fas fa-phone-alt me-1"></i>Call
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="status-card glass-card text-center">
+                    <div class="status-icon fire">
+                        <i class="fas fa-fire-extinguisher"></i>
+                    </div>
+                    <h6 class="fw-bold mt-3">Fire Service</h6>
+                    <p class="mb-2"><strong>101</strong></p>
+                    <button class="btn btn-sm btn-warning" onclick="callService('101')">
+                        <i class="fas fa-phone-alt me-1"></i>Call
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="status-card glass-card text-center">
+                    <div class="status-icon report">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h6 class="fw-bold mt-3">Report Accident</h6>
+                    <p class="mb-2 small">File detailed report</p>
+                    <a href="/report" class="btn btn-sm btn-primary">
+                        <i class="fas fa-arrow-right me-1"></i>Go
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Contacts Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="fw-bold mb-4">
+                    <i class="fas fa-hospital text-danger me-2"></i>Nearby Hospitals
+                </h3>
+                <div id="hospitalsList" class="row g-3">
+                    <div class="col-12 text-center">
+                        <div class="spinner-border text-danger" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Police Stations Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="fw-bold mb-4">
+                    <i class="fas fa-shield-alt text-primary me-2"></i>Nearby Police Stations
+                </h3>
+                <div id="policeList" class="row g-3">
+                    <div class="col-12 text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ambulance Services -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="fw-bold mb-4">
+                    <i class="fas fa-ambulance text-warning me-2"></i>Ambulance Services
+                </h3>
+                <div id="ambulanceList" class="row g-3">
+                    <div class="col-12 text-center">
+                        <div class="spinner-border text-warning" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Tips -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="alert alert-info glass-card border-info">
+                    <h5 class="fw-bold">
+                        <i class="fas fa-lightbulb me-2"></i>Emergency Response Tips
+                    </h5>
+                    <ul class="mb-0">
+                        <li>Always provide your exact location and nature of emergency</li>
+                        <li>Keep emergency contacts saved and accessible</li>
+                        <li>Take photos/videos for evidence when safe</li>
+                        <li>Move to a safe location away from traffic if possible</li>
+                        <li>Stay calm and communicate clearly with responders</li>
+                        <li>Don't hang up until the responder confirms they have your information</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SOS Confirmation Modal -->
+<div class="modal fade" id="sosModal" tabindex="-1" backdrop="static" keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle text-danger me-2"></i>SOS Alert Triggered
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center py-4">
+                <div class="alert alert-danger mb-3">
+                    <h6 class="mb-0">Emergency services have been alerted!</h6>
+                </div>
+                <div class="mb-4">
+                    <p><strong>Your Location:</strong></p>
+                    <p id="sosLocation" class="text-muted">Getting location...</p>
+                </div>
+                <div class="mb-4">
+                    <p><strong>Services Notified:</strong></p>
+                    <ul class="list-unstyled">
+                        <li>🚨 Police - 100</li>
+                        <li>🚑 Ambulance - 102</li>
+                        <li>🚒 Fire Service - 101</li>
+                    </ul>
+                </div>
+                <div class="alert alert-warning">
+                    <small>Please stay on the line with emergency services and follow their instructions.</small>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                    Close
+                </button>
+                <button type="button" class="btn btn-primary" onclick="openEmergencyReport()">
+                    File Report
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden Template for Hospital Card -->
+<template id="hospitalTemplate">
+    <div class="col-md-6 col-lg-4">
+        <div class="contact-card glass-card">
+            <div class="card-header">
+                <h6 class="fw-bold mb-1 hospital-name"></h6>
+                <small class="text-muted hospital-distance"></small>
+            </div>
+            <div class="card-body">
+                <div class="mb-2">
+                    <strong class="text-danger">Distance:</strong>
+                    <span class="hospital-distance-value"></span>
+                </div>
+                <div class="mb-3">
+                    <strong class="text-primary">Rating:</strong>
+                    <span class="text-warning">
+                        <i class="fas fa-star"></i>
+                        <span class="hospital-rating"></span>
+                    </span>
+                </div>
+                <p class="small mb-3"><strong>Address:</strong><br><span class="hospital-address"></span></p>
+                <div class="btn-group w-100" role="group">
+                    <button type="button" class="btn btn-sm btn-outline-danger hospital-call">
+                        <i class="fas fa-phone-alt"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary hospital-direction">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- Hidden Template for Police Card -->
+<template id="policeTemplate">
+    <div class="col-md-6 col-lg-4">
+        <div class="contact-card glass-card">
+            <div class="card-header">
+                <h6 class="fw-bold mb-1 police-name"></h6>
+                <small class="text-muted police-distance"></small>
+            </div>
+            <div class="card-body">
+                <div class="mb-2">
+                    <strong class="text-primary">Distance:</strong>
+                    <span class="police-distance-value"></span>
+                </div>
+                <p class="small mb-3"><strong>Address:</strong><br><span class="police-address"></span></p>
+                <div class="btn-group w-100" role="group">
+                    <button type="button" class="btn btn-sm btn-outline-primary police-call">
+                        <i class="fas fa-phone-alt"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary police-direction">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- Hidden Template for Ambulance Card -->
+<template id="ambulanceTemplate">
+    <div class="col-md-6 col-lg-4">
+        <div class="contact-card glass-card">
+            <div class="card-header">
+                <h6 class="fw-bold mb-1 ambulance-name"></h6>
+                <span class="badge bg-success ambulance-availability"></span>
+            </div>
+            <div class="card-body">
+                <div class="mb-2">
+                    <strong class="text-warning">Distance:</strong>
+                    <span class="ambulance-distance"></span>
+                </div>
+                <div class="mb-3">
+                    <strong class="text-warning">Response Time:</strong>
+                    <span class="ambulance-response"></span>
+                </div>
+                <button type="button" class="btn btn-sm btn-warning w-100 ambulance-call">
+                    <i class="fas fa-phone-alt me-1"></i> Call Ambulance
+                </button>
+            </div>
+        </div>
+    </div>
+</template>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

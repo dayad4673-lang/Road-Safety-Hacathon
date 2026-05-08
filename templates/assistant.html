@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}AI Safety Assistant - RoadSoS AI{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/assistant.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="assistant-section py-5">
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <div class="assistant-avatar mb-3">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h2 class="fw-bold">RoadSoS AI Safety Assistant</h2>
+                <p class="text-muted">Ask anything about road safety, emergencies, or accident management</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                
+                <!-- Chat Container -->
+                <div class="chat-container glass-card">
+                    
+                    <!-- Chat Messages -->
+                    <div id="chatMessages" class="chat-messages">
+                        <!-- Welcome Message -->
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <p class="mb-0">
+                                    👋 Hello! I'm RoadSoS AI Safety Assistant. I can help you with:
+                                </p>
+                                <ul class="mt-2 mb-0">
+                                    <li>Road safety tips and best practices</li>
+                                    <li>Emergency procedures and first aid</li>
+                                    <li>Accident handling and reporting</li>
+                                    <li>Emergency contact information</li>
+                                </ul>
+                                <p class="mt-3 mb-0">How can I help you today?</p>
+                            </div>
+                            <small class="message-time text-muted">Just now</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area mt-3">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="chatInput" 
+                            class="form-control glass-input" 
+                            placeholder="Type your question or type 'help' for suggestions..."
+                            onkeypress="handleKeyPress(event)"
+                        >
+                        <button class="btn btn-danger" type="button" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Suggested Questions -->
+                <div class="suggested-questions mt-4">
+                    <p class="text-muted small mb-3">Try asking:</p>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <button class="btn btn-outline-secondary w-100 btn-sm suggestion-btn" onclick="askQuestion('What should I do in an accident?')">
+                                <i class="fas fa-fire me-1"></i>Accident Help
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn btn-outline-secondary w-100 btn-sm suggestion-btn" onclick="askQuestion('Road safety tips')">
+                                <i class="fas fa-shield-alt me-1"></i>Safety Tips
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn btn-outline-secondary w-100 btn-sm suggestion-btn" onclick="askQuestion('First aid basics')">
+                                <i class="fas fa-bandage me-1"></i>First Aid
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn btn-outline-secondary w-100 btn-sm suggestion-btn" onclick="askQuestion('Emergency numbers')">
+                                <i class="fas fa-phone me-1"></i>Emergencies
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Safety Guidelines Card -->
+        <div class="row mt-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="alert alert-info glass-card border-info">
+                    <h5 class="fw-bold">
+                        <i class="fas fa-info-circle me-2"></i>Quick Safety Guidelines
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold text-danger mt-3">In an Emergency:</h6>
+                            <ul class="small mb-0">
+                                <li>📍 Provide your exact location</li>
+                                <li>☎️ Call emergency number (100/102/101)</li>
+                                <li>🏥 Ensure victim receives medical attention</li>
+                                <li>📸 Document evidence safely</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold text-success mt-3">Prevention Tips:</h6>
+                            <ul class="small mb-0">
+                                <li>🪖 Always wear helmet/seatbelt</li>
+                                <li>📵 Never use phone while driving</li>
+                                <li>⚡ Follow speed limits</li>
+                                <li>😴 Take breaks on long journeys</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Loading Indicator Template -->
+<template id="loadingMessageTemplate">
+    <div class="message bot-message">
+        <div class="message-content">
+            <div class="typing-indicator">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- User Message Template -->
+<template id="userMessageTemplate">
+    <div class="message user-message">
+        <div class="message-content"></div>
+        <small class="message-time text-muted"></small>
+    </div>
+</template>
+
+<!-- Bot Message Template -->
+<template id="botMessageTemplate">
+    <div class="message bot-message">
+        <div class="message-content"></div>
+        <small class="message-time text-muted"></small>
+    </div>
+</template>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+{% endblock %}

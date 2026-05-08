@@ -1,0 +1,350 @@
+/* ================================================
+   Theme Switching (Dark/Light Mode)
+   ================================================ */
+
+:root {
+    --light-mode-bg: #FFFFFF;
+    --light-mode-text: #1F2937;
+    --light-mode-card-bg: rgba(255, 255, 255, 0.7);
+    --dark-mode-bg: #0F1419;
+    --dark-mode-text: #F3F4F6;
+    --dark-mode-card-bg: rgba(45, 55, 72, 0.5);
+}
+
+/* ================================================
+   Light Mode (Default)
+   ================================================ */
+
+html:not(.dark-mode) {
+    --bg-color: var(--light-mode-bg);
+    --text-color: var(--light-mode-text);
+    --card-bg: var(--light-mode-card-bg);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --border-color: #E5E7EB;
+    --input-bg: rgba(255, 255, 255, 0.1);
+}
+
+html:not(.dark-mode) body {
+    background-color: var(--light-mode-bg);
+    color: var(--light-mode-text);
+}
+
+html:not(.dark-mode) .navbar {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(243, 244, 246, 0.9) 100%);
+    border-bottom: 1px solid #E5E7EB;
+}
+
+html:not(.dark-mode) .nav-link {
+    color: var(--text-dark);
+}
+
+html:not(.dark-mode) footer {
+    background-color: #F9FAFB;
+    border-top: 1px solid #E5E7EB;
+    color: var(--text-dark);
+}
+
+/* ================================================
+   Dark Mode
+   ================================================ */
+
+html.dark-mode {
+    --bg-color: var(--dark-mode-bg);
+    --text-color: var(--dark-mode-text);
+    --card-bg: var(--dark-mode-card-bg);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --input-bg: rgba(255, 255, 255, 0.08);
+}
+
+html.dark-mode body {
+    background-color: var(--dark-mode-bg);
+    color: var(--dark-mode-text);
+}
+
+html.dark-mode .navbar {
+    background: linear-gradient(135deg, rgba(15, 20, 25, 0.95) 0%, rgba(45, 55, 72, 0.9) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html.dark-mode .nav-link {
+    color: var(--text-light);
+}
+
+html.dark-mode footer {
+    background-color: #0F1419;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+}
+
+html.dark-mode .glass-card {
+    background: rgba(45, 55, 72, 0.5);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+html.dark-mode .glass-card:hover {
+    background: rgba(45, 55, 72, 0.7);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ================================================
+   Form Elements in Dark Mode
+   ================================================ */
+
+html.dark-mode .form-control,
+html.dark-mode .form-select {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-light);
+}
+
+html.dark-mode .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+html.dark-mode .form-control:focus,
+html.dark-mode .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+/* ================================================
+   Cards in Dark Mode
+   ================================================ */
+
+html.dark-mode .card {
+    background: rgba(45, 55, 72, 0.5);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-light);
+}
+
+/* ================================================
+   Text Elements in Dark Mode
+   ================================================ */
+
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode h5,
+html.dark-mode h6 {
+    color: var(--text-light);
+}
+
+html.dark-mode p,
+html.dark-mode li,
+html.dark-mode span {
+    color: var(--text-light);
+}
+
+html.dark-mode .text-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+html.dark-mode .text-dark {
+    color: var(--text-light) !important;
+}
+
+html.dark-mode .btn-outline-secondary {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--text-light);
+}
+
+html.dark-mode .btn-outline-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ================================================
+   Alerts in Dark Mode
+   ================================================ */
+
+html.dark-mode .alert-info {
+    background: rgba(66, 133, 244, 0.15);
+    border-color: rgba(66, 133, 244, 0.4);
+    color: #60A5FA;
+}
+
+html.dark-mode .alert-warning {
+    background: rgba(251, 188, 4, 0.15);
+    border-color: rgba(251, 188, 4, 0.4);
+    color: #FBBF24;
+}
+
+html.dark-mode .alert-danger {
+    background: rgba(255, 23, 68, 0.15);
+    border-color: rgba(255, 23, 68, 0.4);
+    color: #F87171;
+}
+
+html.dark-mode .alert-success {
+    background: rgba(52, 168, 83, 0.15);
+    border-color: rgba(52, 168, 83, 0.4);
+    color: #4ADE80;
+}
+
+/* ================================================
+   Scrollbar in Dark Mode
+   ================================================ */
+
+html.dark-mode ::-webkit-scrollbar-track {
+    background: var(--dark-mode-bg);
+}
+
+html.dark-mode ::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+}
+
+html.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* ================================================
+   Theme Toggle Button
+   ================================================ */
+
+#themeToggle {
+    transition: all 0.3s ease;
+}
+
+#themeToggle:hover {
+    transform: rotate(20deg);
+}
+
+/* ================================================
+   Transition Effects
+   ================================================ */
+
+html,
+html.dark-mode {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.glass-card,
+.form-control,
+.form-select,
+.btn,
+.card {
+    transition: all 0.3s ease;
+}
+
+/* ================================================
+   Special Elements in Dark Mode
+   ================================================ */
+
+html.dark-mode .modal-content {
+    background: rgba(45, 55, 72, 0.95);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-light);
+}
+
+html.dark-mode .modal-header {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark-mode .modal-footer {
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark-mode .badge {
+    background-color: var(--primary-color) !important;
+    color: white;
+}
+
+html.dark-mode .badge-success {
+    background-color: var(--success-color) !important;
+    color: white;
+}
+
+html.dark-mode .badge-warning {
+    background-color: var(--warning-color) !important;
+    color: white;
+}
+
+/* ================================================
+   Links in Dark Mode
+   ================================================ */
+
+html.dark-mode a {
+    color: #60A5FA;
+}
+
+html.dark-mode a:hover {
+    color: #93C5FD;
+}
+
+html.dark-mode .text-decoration-none {
+    color: inherit;
+}
+
+html.dark-mode footer a {
+    color: rgb(100, 116, 139);
+}
+
+html.dark-mode footer a:hover {
+    color: var(--primary-color);
+}
+
+/* ================================================
+   Specific Components in Dark Mode
+   ================================================ */
+
+html.dark-mode .hero-section {
+    background: linear-gradient(135deg, #1A1F2E 0%, #2D3748 100%);
+    color: var(--text-light);
+}
+
+html.dark-mode .feature-icon {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+html.dark-mode .stat-card {
+    background: rgba(45, 55, 72, 0.7);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark-mode .stat-number {
+    color: var(--primary-color);
+}
+
+html.dark-mode .stat-label {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ================================================
+   Smooth Transitions
+   ================================================ */
+
+* {
+    transition: background-color 0.3s ease, 
+                color 0.3s ease, 
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+button,
+a,
+input,
+select textarea,
+.glass-card {
+    transition: all 0.3s ease;
+}
+
+/* ================================================
+   Print Mode Theme
+   ================================================ */
+
+@media print {
+    html {
+        background-color: var(--light-mode-bg);
+        color: var(--light-mode-text);
+    }
+
+    .glass-card,
+    .card {
+        background-color: var(--light-mode-card-bg);
+        border: 1px solid var(--border-color);
+    }
+}

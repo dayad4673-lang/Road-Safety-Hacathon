@@ -1,0 +1,350 @@
+{% extends "base.html" %}
+
+{% block title %}Report Accident - RoadSoS AI{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="report-section py-5">
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold">
+                        <i class="fas fa-file-alt text-danger me-2"></i>Report an Accident
+                    </h2>
+                    <p class="text-muted">Help us create a safer road environment by reporting accidents and emergencies</p>
+                </div>
+                <div class="alert alert-warning glass-card">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>In case of immediate emergency:</strong> Call 100 (Police), 102 (Ambulance), or 101 (Fire) immediately.
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                
+                <!-- Report Form -->
+                <div class="glass-card p-4">
+                    <form id="accidentReportForm" onsubmit="submitReport(event)">
+                        
+                        <!-- Personal Information -->
+                        <h5 class="fw-bold mb-3">
+                            <i class="fas fa-user text-primary me-2"></i>Your Information
+                        </h5>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="reportName" class="form-label">Full Name</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control glass-input" 
+                                    id="reportName"
+                                    placeholder="Your full name"
+                                    required
+                                >
+                            </div>
+                            <div class="col-md-6">
+                                <label for="reportPhone" class="form-label">Phone Number</label>
+                                <input 
+                                    type="tel" 
+                                    class="form-control glass-input" 
+                                    id="reportPhone"
+                                    placeholder="Your contact number"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <hr class="border-secondary my-4">
+
+                        <!-- Accident Details -->
+                        <h5 class="fw-bold mb-3">
+                            <i class="fas fa-map-pin text-danger me-2"></i>Accident Details
+                        </h5>
+
+                        <div class="mb-3">
+                            <label for="reportLocation" class="form-label">Exact Location</label>
+                            <input 
+                                type="text" 
+                                class="form-control glass-input" 
+                                id="reportLocation"
+                                placeholder="Street name, landmarks, or GPS coordinates"
+                                required
+                            >
+                            <small class="text-muted">Provide as detailed location as possible</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="reportDate" class="form-label">Date & Time of Incident</label>
+                            <input 
+                                type="datetime-local" 
+                                class="form-control glass-input" 
+                                id="reportDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="emergencyType" class="form-label">Type of Emergency</label>
+                            <select class="form-select glass-input" id="emergencyType" required>
+                                <option value="">-- Select Type --</option>
+                                <option value="Car Accident">Car Accident</option>
+                                <option value="Two-Wheeler Accident">Two-Wheeler Accident</option>
+                                <option value="Hit and Run">Hit and Run</option>
+                                <option value="Road Rage">Road Rage Incident</option>
+                                <option value="Vehicle Breakdown">Vehicle Breakdown</option>
+                                <option value="Animal on Road">Animal on Road</option>
+                                <option value="Potholes/Road Damage">Potholes/Road Damage</option>
+                                <option value="Hazardous Material">Hazardous Material Spill</option>
+                                <option value="Other">Other Emergency</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="reportDescription" class="form-label">Detailed Description</label>
+                            <textarea 
+                                class="form-control glass-input" 
+                                id="reportDescription"
+                                rows="5"
+                                placeholder="Describe what happened, vehicles/people involved, injuries, etc."
+                                required
+                            ></textarea>
+                            <small class="text-muted">Be as specific as possible to help responders</small>
+                        </div>
+
+                        <hr class="border-secondary my-4">
+
+                        <!-- Injuries Information -->
+                        <h5 class="fw-bold mb-3">
+                            <i class="fas fa-heartbeat text-danger me-2"></i>Injuries & Casualties
+                        </h5>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="peopleInjured" class="form-label">Number of People Injured</label>
+                                <input 
+                                    type="number" 
+                                    class="form-control glass-input" 
+                                    id="peopleInjured"
+                                    min="0"
+                                    value="0"
+                                    required
+                                >
+                            </div>
+                            <div class="col-md-6">
+                                <label for="severityLevel" class="form-label">Severity Level</label>
+                                <select class="form-select glass-input" id="severityLevel" required>
+                                    <option value="Minor">Minor (No injuries)</option>
+                                    <option value="Moderate">Moderate (Some injuries)</option>
+                                    <option value="Severe">Severe (Life-threatening)</option>
+                                    <option value="Critical">Critical (Multiple casualties)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <hr class="border-secondary my-4">
+
+                        <!-- Vehicle Information -->
+                        <h5 class="fw-bold mb-3">
+                            <i class="fas fa-car text-info me-2"></i>Vehicle Information
+                        </h5>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="vehicleType" class="form-label">Your Vehicle Type</label>
+                                <select class="form-select glass-input" id="vehicleType" required>
+                                    <option value="">-- Select Type --</option>
+                                    <option value="Car">Car</option>
+                                    <option value="Motorcycle">Motorcycle</option>
+                                    <option value="Scooter">Scooter</option>
+                                    <option value="Truck">Truck</option>
+                                    <option value="Bus">Bus</option>
+                                    <option value="Bicycle">Bicycle</option>
+                                    <option value="Pedestrian">Pedestrian</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="vehicleRegistration" class="form-label">Vehicle Registration (If Available)</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control glass-input" 
+                                    id="vehicleRegistration"
+                                    placeholder="License plate number"
+                                >
+                            </div>
+                        </div>
+
+                        <hr class="border-secondary my-4">
+
+                        <!-- Witness Information -->
+                        <h5 class="fw-bold mb-3">
+                            <i class="fas fa-eye text-success me-2"></i>Witnesses (Optional)
+                        </h5>
+
+                        <div class="mb-3">
+                            <label for="witnessInfo" class="form-label">Witness Names & Contact Numbers</label>
+                            <textarea 
+                                class="form-control glass-input" 
+                                id="witnessInfo"
+                                rows="3"
+                                placeholder="If available, provide witness contact information"
+                            ></textarea>
+                        </div>
+
+                        <hr class="border-secondary my-4">
+
+                        <!-- Checkboxes -->
+                        <div class="form-check mb-3">
+                            <input 
+                                class="form-check-input" 
+                                type="checkbox" 
+                                id="agreeTerms"
+                                required
+                            >
+                            <label class="form-check-label" for="agreeTerms">
+                                I confirm that the information provided is accurate and true to the best of my knowledge
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input 
+                                class="form-check-input" 
+                                type="checkbox" 
+                                id="shareData"
+                                checked
+                            >
+                            <label class="form-check-label" for="shareData">
+                                Share this information with emergency services and authorities
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2 mb-3">
+                            <button type="submit" class="btn btn-danger btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Report
+                            </button>
+                            <a href="/dashboard" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Information Cards -->
+        <div class="row mt-5">
+            <div class="col-lg-8 mx-auto">
+                <h4 class="fw-bold mb-4">What Happens After You Report?</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="info-card glass-card">
+                            <div class="info-icon">
+                                <i class="fas fa-check-circle text-success"></i>
+                            </div>
+                            <h6 class="fw-bold mt-2">Report Verified</h6>
+                            <p class="small text-muted mb-0">Our system verifies your report and checks for duplicates</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-card glass-card">
+                            <div class="info-icon">
+                                <i class="fas fa-bell text-warning"></i>
+                            </div>
+                            <h6 class="fw-bold mt-2">Alert Dispatched</h6>
+                            <p class="small text-muted mb-0">Nearby emergency responders are notified immediately</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-card glass-card">
+                            <div class="info-icon">
+                                <i class="fas fa-ambulance text-danger"></i>
+                            </div>
+                            <h6 class="fw-bold mt-2">Quick Response</h6>
+                            <p class="small text-muted mb-0">Recovery agents reach the location within minutes</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-card glass-card">
+                            <div class="info-icon">
+                                <i class="fas fa-file-contract text-primary"></i>
+                            </div>
+                            <h6 class="fw-bold mt-2">Documentation</h6>
+                            <p class="small text-muted mb-0">You receive a reference ID for insurance/legal purposes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" backdrop="static" keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-0 bg-success">
+                <h5 class="modal-title text-white">
+                    <i class="fas fa-check-circle me-2"></i>Report Submitted Successfully
+                </h5>
+            </div>
+            <div class="modal-body text-center py-4">
+                <div class="mb-3">
+                    <i class="fas fa-check-circle text-success fa-3x"></i>
+                </div>
+                <h6 class="fw-bold mb-2">Thank you for using RoadSoS AI</h6>
+                <p class="text-muted mb-3">Your report has been submitted and shared with emergency services.</p>
+                <div class="alert alert-info">
+                    <small>
+                        <strong>Reference ID:</strong><br>
+                        <span id="referenceId" class="font-monospace">Loading...</span>
+                    </small>
+                </div>
+                <p class="small text-muted">Save this ID for future reference and insurance claims.</p>
+            </div>
+            <div class="modal-footer border-0">
+                <a href="/dashboard" class="btn btn-primary">
+                    <i class="fas fa-arrow-right me-1"></i>Go to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Error Modal -->
+<div class="modal fade" id="errorModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-0 bg-danger">
+                <h5 class="modal-title text-white">
+                    <i class="fas fa-exclamation-circle me-2"></i>Error
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p id="errorMessage" class="mb-0">An error occurred while submitting your report. Please try again.</p>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+{% endblock %}
